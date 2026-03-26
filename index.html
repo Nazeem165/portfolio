@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NAZEEMBASHA S — QA ENGINEER | Vice City</title>
+<meta name="description" content="Nazeembasha S — QA Engineer | Selenium, Java, Python, SQL, Manual & Automation Testing | Chennai"/>
+<meta property="og:title" content="NAZEEMBASHA S — QA Engineer Portfolio"/>
+<meta property="og:description" content="QA Engineer skilled in Selenium, Java, Python, SQL. Based in Chennai."/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+:root{--pk:#FF2D6B;--cy:#00F5FF;--gd:#FFD700;--dk:#0A0A0F;--dk2:#111118;--cd:#161620;--tx:#E8E0D0;--mt:#8A8070;--gr:#00FF88;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--dk);color:var(--tx);font-family:'Barlow Condensed',sans-serif;overflow-x:hidden;cursor:crosshair;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--dk);}::-webkit-scrollbar-thumb{background:var(--pk);}
+
+/* ═══ SCANLINES ═══ */
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0.06) 4px);pointer-events:none;z-index:9998;}
+
+/* ═══ ANIMATED PARTICLE CANVAS ═══ */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* ═══ MUSIC TOGGLE ═══ */
+#music-btn{position:fixed;bottom:30px;right:30px;z-index:5000;width:52px;height:52px;background:var(--pk);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:all 0.3s;box-shadow:0 0 20px rgba(255,45,107,0.4);}
+#music-btn:hover{background:#ff4d80;box-shadow:0 0 30px rgba(255,45,107,0.7);}
+#music-btn svg{width:22px;height:22px;fill:#fff;}
+.music-bars{display:flex;align-items:flex-end;gap:3px;height:22px;}
+.music-bar{width:4px;background:#fff;border-radius:2px;animation:musicPulse 0.8s ease infinite;}
+.music-bar:nth-child(1){height:8px;animation-delay:0s;}
+.music-bar:nth-child(2){height:16px;animation-delay:0.15s;}
+.music-bar:nth-child(3){height:12px;animation-delay:0.3s;}
+.music-bar:nth-child(4){height:20px;animation-delay:0.1s;}
+.music-bar:nth-child(5){height:6px;animation-delay:0.25s;}
+@keyframes musicPulse{0%,100%{transform:scaleY(0.4)}50%{transform:scaleY(1)}}
+.music-bar.paused{animation-play-state:paused;}
+#music-label{position:fixed;bottom:90px;right:30px;z-index:5000;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--cy);background:rgba(10,10,15,0.9);padding:4px 10px;border:1px solid rgba(0,245,255,0.2);opacity:0;transition:opacity 0.3s;}
+#music-btn:hover~#music-label{opacity:1;}
+
+/* ═══ NAV ═══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:62px;background:rgba(10,10,15,0.95);border-bottom:1px solid rgba(255,45,107,0.3);backdrop-filter:blur(14px);display:flex;align-items:center;padding:0 32px;gap:0;}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:4px;color:var(--pk);text-shadow:0 0 20px rgba(255,45,107,0.5);white-space:nowrap;margin-right:auto;}
+.nav-links{display:flex;gap:0;list-style:none;margin:0 16px;}
+.nav-links li a{display:block;padding:0 13px;height:62px;line-height:62px;color:var(--mt);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;transition:all 0.2s;position:relative;}
+.nav-links li a::after{content:'';position:absolute;bottom:0;left:13px;right:13px;height:2px;background:var(--pk);transform:scaleX(0);transition:transform 0.2s;}
+.nav-links li a:hover,.nav-links li a.active{color:#fff;}
+.nav-links li a:hover::after,.nav-links li a.active::after{transform:scaleX(1);}
+.nav-wanted{display:flex;align-items:center;gap:4px;margin-left:16px;}
+.star{width:12px;height:12px;background:var(--gd);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);opacity:0.15;transition:opacity 0.4s;}
+.star.active{opacity:1;filter:drop-shadow(0 0 4px var(--gd));}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;margin-left:12px;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--pk);transition:all 0.3s;}
+.mobile-menu{display:none;position:fixed;top:62px;left:0;right:0;background:rgba(10,10,15,0.98);border-bottom:1px solid rgba(255,45,107,0.2);z-index:999;flex-direction:column;padding:10px 0;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{padding:12px 32px;color:var(--mt);text-decoration:none;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,0.04);transition:color 0.2s;}
+.mobile-menu a:hover{color:var(--cy);}
+
+/* ═══ HERO ═══ */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:1;}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 65% 40%,rgba(255,45,107,0.12) 0%,transparent 65%),radial-gradient(ellipse 50% 70% at 20% 80%,rgba(0,245,255,0.07) 0%,transparent 60%),linear-gradient(180deg,rgba(10,10,15,0.4) 0%,rgba(10,10,15,0.85) 100%);}
+.city-wrap{position:absolute;bottom:0;left:0;right:0;height:320px;}
+.city-glow{position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to top,rgba(255,45,107,0.18) 0%,transparent 100%);}
+.city-svg{position:absolute;bottom:0;left:0;right:0;width:100%;height:240px;}
+.hud{position:absolute;font-family:'Share Tech Mono',monospace;font-size:11px;color:rgba(0,245,255,0.45);letter-spacing:2px;pointer-events:none;line-height:1.8;}
+.hud-tl{top:82px;left:32px;}.hud-tr{top:82px;right:32px;text-align:right;}.hud-bl{bottom:60px;left:32px;}.hud-br{bottom:60px;right:32px;text-align:right;}
+.hud-bar{display:flex;align-items:center;gap:8px;}
+.hud-track{height:2px;background:rgba(0,245,255,0.15);position:relative;overflow:hidden;}
+.hud-fill{height:100%;background:var(--cy);position:relative;overflow:hidden;}
+.hud-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.6),transparent);animation:sh 1.8s infinite;}
+@keyframes sh{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 20px;margin-top:40px;}
+.hero-eyebrow{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:7px;color:var(--cy);margin-bottom:16px;animation:fu 0.8s ease 0.2s both;}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,12vw,130px);line-height:0.88;letter-spacing:6px;background:linear-gradient(140deg,#fff 20%,var(--pk) 60%,var(--gd) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fu 0.8s ease 0.35s both;margin-bottom:12px;}
+.hero-role{font-family:'Bebas Neue',sans-serif;font-size:clamp(18px,3.5vw,36px);letter-spacing:9px;color:var(--pk);animation:fu 0.8s ease 0.5s both;margin-bottom:16px;}
+.hero-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:30px;animation:fu 0.8s ease 0.65s both;}
+.htag{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;padding:5px 12px;border:1px solid rgba(0,245,255,0.3);color:var(--cy);background:rgba(0,245,255,0.05);}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fu 0.8s ease 0.8s both;}
+@keyframes fu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:4px;text-decoration:none;text-transform:uppercase;cursor:pointer;border:none;transition:all 0.22s;}
+.btn-pk{background:var(--pk);color:#fff;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+.btn-pk:hover{background:#ff4d80;transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,45,107,0.45);}
+.btn-cy{background:transparent;color:var(--cy);border:1px solid var(--cy);}
+.btn-cy:hover{background:rgba(0,245,255,0.1);transform:translateY(-2px);}
+
+/* ═══ GLITCH ═══ */
+@keyframes glitch{0%{clip-path:inset(40% 0 58% 0);transform:translate(-3px,0)}30%{clip-path:inset(90% 0 2% 0);transform:translate(3px,0)}60%{clip-path:inset(42% 0 2% 0);transform:translate(-3px,0)}80%{clip-path:inset(22% 0 56% 0);transform:translate(0)}100%{clip-path:inset(56% 0 42% 0);transform:translate(-3px,0)}}
+.gw{position:relative;display:inline-block;}
+.gw::before,.gw::after{content:attr(data-text);position:absolute;inset:0;font-family:'Bebas Neue',sans-serif;font-size:inherit;letter-spacing:inherit;}
+.gw::before{color:var(--cy);-webkit-text-fill-color:var(--cy);animation:glitch 4.5s infinite 0.5s;opacity:0.2;}
+.gw::after{color:var(--pk);-webkit-text-fill-color:var(--pk);animation:glitch 4.5s infinite reverse;opacity:0.2;}
+
+/* ═══ TICKER ═══ */
+.ticker{background:var(--pk);padding:9px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:1;}
+.ticker-inner{display:inline-flex;animation:tk 40s linear infinite;}
+.ti{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:4px;color:#fff;padding:0 34px;}
+.td{color:var(--gd);}
+@keyframes tk{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ═══ SECTIONS ═══ */
+.sec{padding:84px 40px;max-width:1200px;margin:0 auto;position:relative;z-index:1;}
+.sdark{background:var(--dk2);position:relative;z-index:1;}
+.sdark .inner{max-width:1200px;margin:0 auto;padding:84px 40px;}
+.sh{display:flex;align-items:center;gap:18px;margin-bottom:52px;}
+.sn{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--pk);letter-spacing:2px;white-space:nowrap;}
+.st{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:5px;color:#fff;white-space:nowrap;}
+.sl{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,45,107,0.5),transparent);}
+.lbl{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:3px;margin-bottom:14px;}
+
+/* ═══ ABOUT ═══ */
+.about-grid{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:start;}
+.avatar-box{width:270px;aspect-ratio:1;background:var(--cd);border:2px solid rgba(255,45,107,0.3);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));flex-shrink:0;}
+.av-init{font-family:'Bebas Neue',sans-serif;font-size:72px;color:rgba(255,45,107,0.16);letter-spacing:5px;}
+.av-tag{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--cy);letter-spacing:2px;margin-top:6px;}
+.av-c{position:absolute;width:40px;height:40px;border-color:var(--pk);border-style:solid;}
+.av-c.tl{top:10px;left:10px;border-width:2px 0 0 2px;}.av-c.br{bottom:10px;right:10px;border-width:0 2px 2px 0;}
+.av-lbl{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--pk);letter-spacing:2px;}
+/* avatar pulse ring */
+.avatar-box::after{content:'';position:absolute;inset:-6px;border:1px solid rgba(255,45,107,0.15);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));animation:ringPulse 3s ease infinite;}
+@keyframes ringPulse{0%,100%{opacity:0.15}50%{opacity:0.5}}
+.about-text h3{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--gd);margin-bottom:13px;}
+.about-text p{font-size:15px;line-height:1.8;color:var(--mt);margin-bottom:11px;}
+.about-text p span{color:var(--tx);}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px;}
+.chip{display:flex;align-items:center;gap:7px;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1px;padding:7px 13px;border:1px solid rgba(0,245,255,0.25);color:var(--cy);background:rgba(0,245,255,0.04);text-decoration:none;transition:all 0.2s;}
+.chip:hover{border-color:var(--cy);background:rgba(0,245,255,0.1);}
+.stats{display:flex;gap:12px;flex-wrap:wrap;}
+.stat{text-align:center;border:1px solid rgba(255,45,107,0.2);padding:12px 18px;background:var(--cd);clip-path:polygon(5px 0%,100% 0%,calc(100% - 5px) 100%,0% 100%);}
+.sn2{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--pk);line-height:1;}
+.sl2{font-size:10px;letter-spacing:3px;color:var(--mt);margin-top:3px;}
+
+/* ═══ CORE WEAPONS ═══ */
+.weapons{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px;}
+.wc{background:var(--cd);border:1px solid rgba(255,45,107,0.35);padding:22px 14px;text-align:center;position:relative;transition:all 0.3s;overflow:hidden;cursor:default;}
+.wc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pk),var(--gd));}
+.wc::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,45,107,0.06) 0%,transparent 70%);opacity:0;transition:opacity 0.3s;}
+.wc:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(255,45,107,0.25);border-color:var(--pk);}
+.wc:hover::after{opacity:1;}
+.wi{font-size:32px;margin-bottom:10px;display:block;}
+.wn{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;color:#fff;}
+.wt{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--gd);letter-spacing:2px;margin-top:4px;}
+
+/* ═══ SKILL CARDS ═══ */
+.skills-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+.skc{background:var(--cd);border:1px solid rgba(255,255,255,0.06);padding:22px;position:relative;transition:all 0.3s;overflow:hidden;}
+.skc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--pk),var(--cy));transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.skc:hover::before{transform:scaleX(1);}
+.skc:hover{border-color:rgba(255,45,107,0.3);transform:translateY(-3px);}
+.ski{font-size:22px;margin-bottom:9px;display:block;}
+.skn{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:3px;color:#fff;margin-bottom:5px;}
+.skd{font-size:12px;color:var(--mt);line-height:1.5;margin-bottom:12px;}
+.skb{height:3px;background:rgba(255,255,255,0.06);overflow:hidden;}
+.skbf{height:100%;background:linear-gradient(90deg,var(--pk),var(--gd));width:0;transition:width 1.3s ease;}
+.skc.visible .skbf{width:var(--w);}
+.sklv{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cy);margin-top:5px;letter-spacing:2px;}
+.soft-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;}
+.sp{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;padding:5px 13px;background:rgba(255,215,0,0.07);border:1px solid rgba(255,215,0,0.25);color:var(--gd);}
+
+/* ═══ PROJECT CARDS — ENHANCED ═══ */
+.proj-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;}
+.pc{background:var(--cd);border:1px solid rgba(255,255,255,0.06);overflow:hidden;position:relative;transition:all 0.35s;display:flex;flex-direction:column;}
+.pc:hover{transform:translateY(-6px);border-color:rgba(255,45,107,0.45);box-shadow:0 24px 60px rgba(0,0,0,0.5);}
+.pc-thumb{height:170px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.pc-icon{font-size:52px;position:relative;z-index:1;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.5));}
+.pc-badge{position:absolute;top:14px;right:14px;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;padding:4px 10px;z-index:2;font-weight:700;}
+.b-m{background:rgba(255,45,107,0.9);color:#fff;}
+.b-a{background:rgba(0,200,80,0.9);color:#fff;}
+.b-ml{background:rgba(80,100,255,0.9);color:#fff;}
+.b-s{background:rgba(200,100,0,0.9);color:#fff;}
+/* project type corner */
+.pc-corner{position:absolute;top:0;left:0;width:0;height:0;border-style:solid;border-width:42px 42px 0 0;}
+.pc-body{padding:20px;flex:1;display:flex;flex-direction:column;}
+.pc-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:#fff;margin-bottom:3px;}
+.pc-sub{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--pk);letter-spacing:2px;margin-bottom:10px;}
+.pc-desc{font-size:13px;color:var(--mt);line-height:1.65;margin-bottom:14px;flex:1;}
+/* metric row */
+.pc-metrics{display:flex;gap:0;margin-bottom:14px;border:1px solid rgba(255,255,255,0.06);overflow:hidden;}
+.pc-m{flex:1;text-align:center;padding:8px 6px;border-right:1px solid rgba(255,255,255,0.06);}
+.pc-m:last-child{border-right:none;}
+.pc-mv{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--pk);line-height:1;}
+.pc-ml{font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--mt);letter-spacing:1px;margin-top:2px;}
+.pc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.tag{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;padding:3px 8px;border:1px solid rgba(0,245,255,0.3);color:var(--cy);background:rgba(0,245,255,0.04);}
+.pc-links{display:flex;gap:12px;align-items:center;}
+.plink{font-size:11px;font-weight:700;letter-spacing:3px;text-decoration:none;text-transform:uppercase;color:var(--pk);border-bottom:1px solid var(--pk);padding-bottom:2px;transition:all 0.2s;}
+.plink:hover{color:var(--gd);border-color:var(--gd);}
+
+/* ═══ TIMELINE ═══ */
+.tl{position:relative;padding-left:42px;}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--pk),rgba(255,45,107,0.05));}
+.tli{position:relative;margin-bottom:46px;}
+.tldot{position:absolute;left:-48px;top:5px;width:13px;height:13px;background:var(--pk);border:2px solid var(--dk);box-shadow:0 0 14px var(--pk);transform:rotate(45deg);}
+.tlp{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--cy);letter-spacing:3px;margin-bottom:5px;}
+.tlr{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:4px;color:#fff;margin-bottom:3px;}
+.tlc{font-size:13px;color:var(--gd);font-weight:600;letter-spacing:2px;margin-bottom:10px;}
+.tld{list-style:none;}
+.tld li{font-size:14px;color:var(--mt);line-height:1.7;padding-left:16px;position:relative;margin-bottom:4px;max-width:620px;}
+.tld li::before{content:'▸';position:absolute;left:0;color:var(--pk);}
+
+/* ═══ EDUCATION ═══ */
+.edu-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;}
+.edc{background:var(--cd);border:1px solid rgba(255,255,255,0.06);padding:22px;position:relative;transition:all 0.3s;}
+.edc:hover{border-color:rgba(255,215,0,0.3);transform:translateY(-3px);}
+.edc::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--gd),transparent);}
+.edn{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px;color:#fff;margin-bottom:6px;}
+.eds{font-size:13px;color:var(--mt);line-height:1.5;margin-bottom:10px;}
+.edm{display:flex;gap:10px;flex-wrap:wrap;}
+.edb{font-family:'Share Tech Mono',monospace;font-size:10px;padding:4px 10px;}
+.edb.sc{background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);color:var(--gd);}
+.edb.yr{background:rgba(255,45,107,0.08);border:1px solid rgba(255,45,107,0.25);color:var(--pk);}
+
+/* ═══ CERTS ═══ */
+.cert-l{display:flex;flex-direction:column;gap:11px;}
+.ci{display:flex;align-items:center;gap:14px;background:var(--cd);border:1px solid rgba(255,255,255,0.06);padding:14px 18px;transition:all 0.2s;}
+.ci:hover{border-color:rgba(255,45,107,0.3);transform:translateX(5px);}
+.cn{font-family:'Bebas Neue',sans-serif;font-size:26px;color:rgba(255,45,107,0.18);min-width:30px;line-height:1;}
+.ctx{flex:1;}
+.ctitle{font-size:14px;font-weight:600;color:var(--tx);letter-spacing:1px;margin-bottom:2px;}
+.ciss{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cy);letter-spacing:2px;}
+.intern-g{display:grid;grid-template-columns:1fr;gap:11px;}
+.ic{background:var(--cd);border:1px solid rgba(255,255,255,0.06);padding:16px;transition:all 0.2s;position:relative;overflow:hidden;}
+.ic::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cy),transparent);}
+.ic:hover{border-color:rgba(0,245,255,0.3);transform:translateX(4px);}
+.io{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cy);letter-spacing:2px;margin-bottom:5px;}
+.ir{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:2px;color:#fff;}
+
+/* ═══ ACHIEVEMENTS ═══ */
+.ach-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px;}
+.ac{background:var(--cd);border:1px solid rgba(255,255,255,0.06);padding:20px 16px;text-align:center;position:relative;transition:all 0.3s;}
+.ac.ul{border-color:rgba(255,215,0,0.22);}
+.ac.lk{opacity:0.28;filter:grayscale(1);}
+.ac:hover:not(.lk){transform:translateY(-4px);box-shadow:0 16px 40px rgba(255,215,0,0.08);}
+.ab{position:absolute;top:-7px;right:10px;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:1px;padding:2px 8px;background:var(--gd);color:#000;}
+.ai{font-size:30px;margin-bottom:9px;display:block;}
+.at{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:var(--gd);margin-bottom:5px;}
+.ad{font-size:12px;color:var(--mt);line-height:1.5;}
+
+/* ═══ CONTACT ═══ */
+.cont-g{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start;}
+.cf{display:flex;flex-direction:column;gap:13px;}
+.fg{display:flex;flex-direction:column;gap:6px;}
+.fl{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--cy);}
+.fi,.fta{background:var(--cd);border:1px solid rgba(255,255,255,0.08);color:var(--tx);font-family:'Barlow Condensed',sans-serif;font-size:15px;padding:11px 14px;outline:none;transition:border-color 0.2s;width:100%;resize:none;}
+.fi:focus,.fta:focus{border-color:var(--pk);}
+.fta{height:110px;}
+.ctitem{display:flex;align-items:center;gap:13px;padding:13px 16px;background:var(--cd);border:1px solid rgba(255,255,255,0.06);transition:all 0.2s;margin-bottom:11px;text-decoration:none;}
+.ctitem:hover{border-color:rgba(255,45,107,0.3);transform:translateX(4px);}
+.cticon{font-size:17px;width:32px;text-align:center;}
+.ctlbl{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--mt);letter-spacing:2px;}
+.ctval{font-size:13px;font-weight:600;color:var(--tx);letter-spacing:1px;}
+
+/* ═══ FOOTER ═══ */
+footer{text-align:center;padding:34px 20px;border-top:1px solid rgba(255,255,255,0.05);font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--mt);letter-spacing:2px;position:relative;z-index:1;}
+footer span{color:var(--pk);}
+
+/* ═══ SCROLL PROGRESS BAR ═══ */
+#prog{position:fixed;top:62px;left:0;height:2px;background:linear-gradient(90deg,var(--pk),var(--gd));z-index:999;width:0%;transition:width 0.1s linear;}
+
+/* ═══ BACK TO TOP ═══ */
+#btt{position:fixed;bottom:30px;left:30px;z-index:5000;width:42px;height:42px;background:rgba(22,22,32,0.9);border:1px solid rgba(255,45,107,0.3);color:var(--pk);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:all 0.3s;font-family:'Share Tech Mono',monospace;}
+#btt.show{opacity:1;pointer-events:all;}
+#btt:hover{background:var(--pk);color:#fff;}
+
+/* ═══ REVEAL ANIM ═══ */
+.rv{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.rv.on{opacity:1;transform:translateY(0);}
+
+/* ═══ CERT/INTERN GRID ═══ */
+.ci-wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  .about-grid{grid-template-columns:1fr;}
+  .avatar-box{max-width:220px;}
+  .cont-g{grid-template-columns:1fr;}
+  .ci-wrap{grid-template-columns:1fr;}
+  .weapons{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  nav{padding:0 16px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .sec{padding:60px 20px;}
+  .sdark .inner{padding:60px 20px;}
+  .st{font-size:32px;}
+  .hero-name{letter-spacing:3px;}
+  .hud-tr,.hud-br{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- PARTICLE CANVAS -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- SCROLL PROGRESS -->
+<div id="prog"></div>
+
+<!-- MUSIC BUTTON -->
+<button id="music-btn" title="Toggle GTA Vibe Music" aria-label="Toggle background music">
+  <div class="music-bars">
+    <div class="music-bar paused"></div>
+    <div class="music-bar paused"></div>
+    <div class="music-bar paused"></div>
+    <div class="music-bar paused"></div>
+    <div class="music-bar paused"></div>
+  </div>
+</button>
+<div id="music-label">GTA VIBE RADIO</div>
+
+<!-- BACK TO TOP -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">NAZEEMBASHA//QA</div>
+  <ul class="nav-links">
+    <li><a href="#about">Profile</a></li>
+    <li><a href="#skills">Arsenal</a></li>
+    <li><a href="#projects">Missions</a></li>
+    <li><a href="#experience">Log</a></li>
+    <li><a href="#education">Origin</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#achievements">Trophies</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-wanted">
+    <div class="star active"></div><div class="star active"></div>
+    <div class="star active"></div><div class="star active"></div>
+    <div class="star"></div>
+  </div>
+  <div class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mob">
+  <a href="#about" onclick="closeMenu()">Profile</a>
+  <a href="#skills" onclick="closeMenu()">Arsenal</a>
+  <a href="#projects" onclick="closeMenu()">Missions</a>
+  <a href="#experience" onclick="closeMenu()">Mission Log</a>
+  <a href="#education" onclick="closeMenu()">Origin Story</a>
+  <a href="#certifications" onclick="closeMenu()">Certs</a>
+  <a href="#achievements" onclick="closeMenu()">Trophies</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-overlay"></div>
+  <div class="city-wrap">
+    <div class="city-glow"></div>
+    <svg class="city-svg" viewBox="0 0 1400 240" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="100" width="1400" height="140" fill="#161620"/>
+      <rect x="30" y="70" width="50" height="170" fill="#1a1a28"/><rect x="35" y="60" width="40" height="15" fill="#1a1a28"/>
+      <rect x="90" y="40" width="70" height="200" fill="#161620"/><rect x="120" y="30" width="12" height="16" fill="#161620"/>
+      <rect x="170" y="80" width="45" height="160" fill="#1d1d2a"/>
+      <rect x="225" y="30" width="90" height="210" fill="#161620"/>
+      <rect x="235" y="20" width="15" height="15" fill="#161620"/>
+      <rect x="325" y="90" width="50" height="150" fill="#1a1a28"/>
+      <rect x="385" y="55" width="65" height="185" fill="#161620"/>
+      <rect x="460" y="20" width="80" height="220" fill="#1a1a28"/>
+      <rect x="470" y="10" width="12" height="15" fill="#1a1a28"/>
+      <rect x="550" y="70" width="55" height="170" fill="#161620"/>
+      <rect x="615" y="35" width="100" height="205" fill="#1d1d2a"/>
+      <rect x="650" y="22" width="14" height="18" fill="#1d1d2a"/>
+      <rect x="725" y="85" width="60" height="155" fill="#161620"/>
+      <rect x="795" y="15" width="75" height="225" fill="#1a1a28"/>
+      <rect x="870" y="65" width="45" height="175" fill="#161620"/>
+      <rect x="925" y="40" width="85" height="200" fill="#1d1d2a"/>
+      <rect x="935" y="28" width="13" height="17" fill="#1d1d2a"/>
+      <rect x="1020" y="75" width="55" height="165" fill="#161620"/>
+      <rect x="1085" y="30" width="90" height="210" fill="#1a1a28"/>
+      <rect x="1185" y="80" width="50" height="160" fill="#161620"/>
+      <rect x="1245" y="45" width="70" height="195" fill="#1d1d2a"/>
+      <rect x="1325" y="70" width="55" height="170" fill="#161620"/>
+      <!-- building windows glow -->
+      <rect x="98" y="50" width="5" height="5" fill="#FFD700" opacity="0.5"/>
+      <rect x="236" y="40" width="5" height="5" fill="#FF2D6B" opacity="0.5"/>
+      <rect x="471" y="18" width="5" height="5" fill="#00F5FF" opacity="0.5"/>
+      <rect x="651" y="30" width="5" height="5" fill="#FFD700" opacity="0.4"/>
+      <rect x="796" y="22" width="5" height="5" fill="#FF2D6B" opacity="0.5"/>
+      <rect x="936" y="36" width="5" height="5" fill="#00F5FF" opacity="0.4"/>
+      <rect x="1086" y="38" width="5" height="5" fill="#FFD700" opacity="0.5"/>
+      <!-- road -->
+      <rect x="0" y="220" width="1400" height="20" fill="#111118"/>
+      <rect x="100" y="227" width="80" height="4" fill="#FFD700" opacity="0.15"/>
+      <rect x="300" y="227" width="80" height="4" fill="#FFD700" opacity="0.15"/>
+      <rect x="500" y="227" width="80" height="4" fill="#FFD700" opacity="0.15"/>
+      <rect x="700" y="227" width="80" height="4" fill="#FFD700" opacity="0.15"/>
+      <rect x="900" y="227" width="80" height="4" fill="#FFD700" opacity="0.15"/>
+      <rect x="1100" y="227" width="80" height="4" fill="#FFD700" opacity="0.15"/>
+      <rect x="1300" y="227" width="80" height="4" fill="#FFD700" opacity="0.15"/>
+    </svg>
+  </div>
+  <div class="hud hud-tl">
+    PLAYER_01 — NAZEEMBASHA S<br>
+    <div class="hud-bar"><span style="opacity:.6">HEALTH&nbsp;</span><div class="hud-track" style="width:90px"><div class="hud-fill" style="width:90%"></div></div><span>100</span></div>
+    <div class="hud-bar"><span style="opacity:.6">SKILL&nbsp;&nbsp;</span><div class="hud-track" style="width:90px"><div class="hud-fill" style="width:100%"></div></div><span>MAX</span></div>
+  </div>
+  <div class="hud hud-tr">CHENNAI, TAMIL NADU · IN<br>13.0827°N &nbsp; 80.2707°E<br><span style="color:var(--gr);font-size:10px;">● AVAILABLE FOR HIRE</span></div>
+  <div class="hud hud-bl">QA OPS · EROYAL TECH SYSTEMS<br>STATUS: <span style="color:var(--gr);">ACTIVE</span> · 11 MOS SERVED</div>
+  <div class="hud hud-br" style="font-size:10px;">SELENIUM · JAVA · PYTHON · SQL<br>MANUAL + AUTOMATION TESTING</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">// PLAYER SELECT — QA ENGINEER //</div>
+    <div class="hero-name">
+      <div class="gw" data-text="NAZEEM">NAZEEM</div><br>
+      <div class="gw" data-text="BASHA S">BASHA S</div>
+    </div>
+    <div class="hero-role">Quality Assurance Engineer</div>
+    <div class="hero-tags">
+      <span class="htag">SELENIUM</span><span class="htag">JAVA</span><span class="htag">PYTHON</span>
+      <span class="htag">SQL</span><span class="htag">MANUAL TESTING</span>
+      <span class="htag">STLC · SDLC</span><span class="htag">DEFECT TRACKING</span><span class="htag">AUTOMATION</span>
+    </div>
+    <div class="hero-btns">
+      <a class="btn btn-pk" href="#projects">▶&nbsp; VIEW MISSIONS</a>
+      <a class="btn btn-cy" href="#contact">SEND MESSAGE</a>
+      <a class="btn btn-cy" href="mailto:nazeembasha444@gmail.com">HIRE ME</a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ti">SELENIUM JAVA</span><span class="td">✦</span><span class="ti">MANUAL TESTING</span><span class="td">✦</span><span class="ti">SQL</span><span class="td">✦</span><span class="ti">PYTHON</span><span class="td">✦</span><span class="ti">BUG SLAYER</span><span class="td">✦</span><span class="ti">REGRESSION TESTING</span><span class="td">✦</span><span class="ti">STLC · SDLC</span><span class="td">✦</span><span class="ti">DEFECT TRACKING</span><span class="td">✦</span><span class="ti">QA ENGINEER</span><span class="td">✦</span><span class="ti">TEST AUTOMATION</span><span class="td">✦</span><span class="ti">CHENNAI BASED</span><span class="td">✦</span>
+    <span class="ti">SELENIUM JAVA</span><span class="td">✦</span><span class="ti">MANUAL TESTING</span><span class="td">✦</span><span class="ti">SQL</span><span class="td">✦</span><span class="ti">PYTHON</span><span class="td">✦</span><span class="ti">BUG SLAYER</span><span class="td">✦</span><span class="ti">REGRESSION TESTING</span><span class="td">✦</span><span class="ti">STLC · SDLC</span><span class="td">✦</span><span class="ti">DEFECT TRACKING</span><span class="td">✦</span><span class="ti">QA ENGINEER</span><span class="td">✦</span><span class="ti">TEST AUTOMATION</span><span class="td">✦</span><span class="ti">CHENNAI BASED</span><span class="td">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="sec" id="about">
+  <div class="sh rv"><span class="sn">01 //</span><h2 class="st">CHARACTER INFO</h2><div class="sl"></div></div>
+  <div class="about-grid">
+    <div class="rv">
+      <div class="avatar-box">
+        <div class="av-init">NB</div>
+        <div class="av-tag">// NAZEEMBASHA S //</div>
+        <div class="av-c tl"></div><div class="av-c br"></div>
+        <div class="av-lbl">QA ENGINEER · EROYAL TECH SYSTEMS</div>
+      </div>
+      <div class="stats" style="margin-top:18px;">
+        <div class="stat"><div class="sn2">1+</div><div class="sl2">YR XP</div></div>
+        <div class="stat"><div class="sn2">4+</div><div class="sl2">PROJECTS</div></div>
+        <div class="stat"><div class="sn2">7.8</div><div class="sl2">CGPA</div></div>
+      </div>
+    </div>
+    <div class="about-text rv">
+      <h3>The Bug Slayer of Chennai</h3>
+      <p>A <span>QA Engineer with hands-on experience</span> in manual and automation testing of web applications. Currently operating full-time at <span>eRoyal Tech Systems Pvt Ltd, Ekkatuthangal, Chennai.</span></p>
+      <p>Proficient in <span>Selenium (Java)</span>, <span>Python</span>, <span>SQL</span>, defect tracking, and regression testing — with a strong focus on quality, reliability, and zero-defect deployments.</p>
+      <p>Equipped with deep knowledge of <span>STLC, SDLC, functional testing, test case design</span> and close collaboration with dev teams to validate fixes and support production releases.</p>
+      <div class="chips">
+        <a class="chip" href="mailto:nazeembasha444@gmail.com">📧 nazeembasha444@gmail.com</a>
+        <a class="chip" href="tel:+917867076804">📞 +91 78670 76804</a>
+        <a class="chip" href="https://www.linkedin.com/in/nazeembasha786/" target="_blank">💼 LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="sdark" id="skills">
+  <div class="inner">
+    <div class="sh rv"><span class="sn">02 //</span><h2 class="st">WEAPON LOADOUT</h2><div class="sl"></div></div>
+    <div class="lbl rv" style="color:var(--pk);">// PRIMARY WEAPONS — ALWAYS EQUIPPED</div>
+    <div class="weapons rv">
+      <div class="wc"><span class="wi">🤖</span><div class="wn">Selenium</div><div class="wt">AUTOMATION CORE</div></div>
+      <div class="wc"><span class="wi">☕</span><div class="wn">Java</div><div class="wt">PRIMARY LANGUAGE</div></div>
+      <div class="wc"><span class="wi">🐍</span><div class="wn">Python</div><div class="wt">SCRIPTING ENGINE</div></div>
+      <div class="wc"><span class="wi">🗄️</span><div class="wn">SQL</div><div class="wt">DATA LAYER</div></div>
+    </div>
+    <div class="lbl rv" style="color:var(--mt);margin-top:26px;">// SECONDARY WEAPONS — EQUIPPED</div>
+    <div class="skills-g">
+      <div class="skc rv" style="--w:92%"><span class="ski">🔍</span><div class="skn">Manual Testing</div><div class="skd">Functional, regression, smoke, sanity, exploratory — full STLC with detailed test case design.</div><div class="skb"><div class="skbf"></div></div><div class="sklv">LVL 9 — EXPERT</div></div>
+      <div class="skc rv" style="--w:88%"><span class="ski">🐛</span><div class="skn">Defect Tracking</div><div class="skd">Identify, document, reproduce and track bugs through the full defect lifecycle with precision.</div><div class="skb"><div class="skbf"></div></div><div class="sklv">LVL 8 — ADVANCED</div></div>
+      <div class="skc rv" style="--w:85%"><span class="ski">🔄</span><div class="skn">STLC / SDLC</div><div class="skd">Deep understanding of Software Testing and Development Life Cycles in Agile sprints.</div><div class="skb"><div class="skbf"></div></div><div class="sklv">LVL 8 — ADVANCED</div></div>
+      <div class="skc rv" style="--w:78%"><span class="ski">🌐</span><div class="skn">HTML · CSS · JS</div><div class="skd">Front-end knowledge — aids accurate UI defect identification and detailed bug reporting.</div><div class="skb"><div class="skbf"></div></div><div class="sklv">LVL 7 — PROFICIENT</div></div>
+      <div class="skc rv" style="--w:76%"><span class="ski">🔧</span><div class="skn">Git & GitHub</div><div class="skd">Version control for test scripts, branch management and team collaboration on repos.</div><div class="skb"><div class="skbf"></div></div><div class="sklv">LVL 7 — PROFICIENT</div></div>
+      <div class="skc rv" style="--w:72%"><span class="ski">📊</span><div class="skn">MS Office</div><div class="skd">Test plans, reports, dashboards — Excel for data validation, Word for documentation.</div><div class="skb"><div class="skbf"></div></div><div class="sklv">LVL 7 — PROFICIENT</div></div>
+    </div>
+    <div class="lbl rv" style="color:var(--mt);margin-top:28px;">// SOFT SKILLS — PASSIVE BUFFS</div>
+    <div class="soft-pills rv"><span class="sp">Leadership</span><span class="sp">Communication</span><span class="sp">Analytical Skills</span><span class="sp">Problem Solving</span><span class="sp">Adaptability</span><span class="sp">Creativity</span><span class="sp">Troubleshooting</span><span class="sp">Business Acumen</span></div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="sec" id="projects">
+  <div class="sh rv"><span class="sn">03 //</span><h2 class="st">COMPLETED MISSIONS</h2><div class="sl"></div></div>
+  <div class="proj-g">
+
+    <!-- Manual Testing -->
+    <div class="pc rv">
+      <div class="pc-thumb" style="background:linear-gradient(135deg,#1a0a1f 0%,#2d0a1a 100%);">
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 40% 60%,rgba(255,45,107,0.2),transparent 70%);"></div>
+        <div class="pc-icon">🕵️</div>
+        <div class="pc-badge b-m">MANUAL</div>
+        <div class="pc-corner" style="border-color:rgba(255,45,107,0.4) transparent transparent transparent;"></div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Web App Manual Testing</div>
+        <div class="pc-sub">// EROYAL TECH SYSTEMS PVT LTD</div>
+        <div class="pc-desc">Comprehensive manual testing covering functional, regression and UI test scenarios. Designed test cases from business requirements, identified and documented defects with step-by-step reproduction, and tracked through the full defect lifecycle ensuring zero critical issues at release.</div>
+        <div class="pc-metrics">
+          <div class="pc-m"><div class="pc-mv">100+</div><div class="pc-ml">TEST CASES</div></div>
+          <div class="pc-m"><div class="pc-mv">0</div><div class="pc-ml">P1 DEFECTS</div></div>
+          <div class="pc-m"><div class="pc-mv">STLC</div><div class="pc-ml">METHODOLOGY</div></div>
+        </div>
+        <div class="pc-tags"><span class="tag">Functional</span><span class="tag">Regression</span><span class="tag">Defect Tracking</span><span class="tag">STLC</span><span class="tag">Test Cases</span></div>
+        <div class="pc-links"><a href="#" class="plink">View Report</a></div>
+      </div>
+    </div>
+
+    <!-- Automation Testing -->
+    <div class="pc rv">
+      <div class="pc-thumb" style="background:linear-gradient(135deg,#0a1a10 0%,#0a2e14 100%);">
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 60% 40%,rgba(0,200,80,0.18),transparent 70%);"></div>
+        <div class="pc-icon">🤖</div>
+        <div class="pc-badge b-a">AUTOMATION</div>
+        <div class="pc-corner" style="border-color:rgba(0,200,80,0.4) transparent transparent transparent;"></div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Web App Automation Suite</div>
+        <div class="pc-sub">// EROYAL TECH SYSTEMS PVT LTD</div>
+        <div class="pc-desc">Built a Selenium (Java) Page Object Model automation framework for the same web application. Automated regression test cases with TestNG annotations, data-driven testing via Excel, and generated Allure HTML reports. Drastically reduced regression cycle time.</div>
+        <div class="pc-metrics">
+          <div class="pc-m"><div class="pc-mv">50+</div><div class="pc-ml">AUTO CASES</div></div>
+          <div class="pc-m"><div class="pc-mv">POM</div><div class="pc-ml">DESIGN</div></div>
+          <div class="pc-m"><div class="pc-mv">60%</div><div class="pc-ml">TIME SAVED</div></div>
+        </div>
+        <div class="pc-tags"><span class="tag">Selenium</span><span class="tag">Java</span><span class="tag">TestNG</span><span class="tag">Allure</span><span class="tag">POM</span></div>
+        <div class="pc-links"><a href="#" class="plink">GitHub</a></div>
+      </div>
+    </div>
+
+    <!-- Face Recognition -->
+    <div class="pc rv">
+      <div class="pc-thumb" style="background:linear-gradient(135deg,#0a1020 0%,#0a1840 100%);">
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(80,100,255,0.18),transparent 70%);"></div>
+        <div class="pc-icon">👁️</div>
+        <div class="pc-badge b-ml">ML / AI</div>
+        <div class="pc-corner" style="border-color:rgba(80,100,255,0.4) transparent transparent transparent;"></div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Automated Attendance System</div>
+        <div class="pc-sub">// FACE RECOGNITION · PYTHON</div>
+        <div class="pc-desc">Streamlined attendance tracking using facial recognition technology — eliminated manual entry and paper-based systems. Utilised OpenCV and face_recognition library to detect and match registered faces in real time, logging attendance to a database automatically.</div>
+        <div class="pc-metrics">
+          <div class="pc-m"><div class="pc-mv">Real</div><div class="pc-ml">TIME DETECT</div></div>
+          <div class="pc-m"><div class="pc-mv">0</div><div class="pc-ml">MANUAL ENTRY</div></div>
+          <div class="pc-m"><div class="pc-mv">Python</div><div class="pc-ml">STACK</div></div>
+        </div>
+        <div class="pc-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Face Recog.</span><span class="tag">SQLite</span></div>
+        <div class="pc-links"><a href="#" class="plink">GitHub</a></div>
+      </div>
+    </div>
+
+    <!-- Malware SDN -->
+    <div class="pc rv">
+      <div class="pc-thumb" style="background:linear-gradient(135deg,#1a1000 0%,#2e1c00 100%);">
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,rgba(200,100,0,0.18),transparent 70%);"></div>
+        <div class="pc-icon">🛡️</div>
+        <div class="pc-badge b-s">SECURITY</div>
+        <div class="pc-corner" style="border-color:rgba(200,100,0,0.4) transparent transparent transparent;"></div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Dynamic Malware Analysis</div>
+        <div class="pc-sub">// SOFTWARE DEFINED NETWORKS</div>
+        <div class="pc-desc">Analysed malware behaviour within Software Defined Networks (SDNs) using dynamic analysis techniques. Examined runtime behaviour, network traffic patterns and system calls to derive actionable insights into threat detection, containment and mitigation strategies.</div>
+        <div class="pc-metrics">
+          <div class="pc-m"><div class="pc-mv">SDN</div><div class="pc-ml">ENVIRONMENT</div></div>
+          <div class="pc-m"><div class="pc-mv">Dynamic</div><div class="pc-ml">ANALYSIS</div></div>
+          <div class="pc-m"><div class="pc-mv">Threat</div><div class="pc-ml">DETECTION</div></div>
+        </div>
+        <div class="pc-tags"><span class="tag">Python</span><span class="tag">SDN</span><span class="tag">Cyber Security</span><span class="tag">Wireshark</span></div>
+        <div class="pc-links"><a href="#" class="plink">Research Doc</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="sdark" id="experience">
+  <div class="inner">
+    <div class="sh rv"><span class="sn">04 //</span><h2 class="st">MISSION LOG</h2><div class="sl"></div></div>
+    <div class="tl">
+      <div class="tli rv">
+        <div class="tldot"></div>
+        <div class="tlp">MAY 2024 — PRESENT · 11 MOS · FULL-TIME</div>
+        <div class="tlr">Quality Assurance Engineer</div>
+        <div class="tlc">eRoyal Tech Systems Pvt Ltd · Ekkatuthangal, Chennai (On-site)</div>
+        <ul class="tld">
+          <li>Perform functional and regression testing on application modules</li>
+          <li>Design and execute test cases based on business requirements</li>
+          <li>Identify, document, and track defects through the full defect lifecycle</li>
+          <li>Collaborate with development team to validate fixes and verify resolutions</li>
+          <li>Support release validation and production issue analysis</li>
+        </ul>
+      </div>
+      <div class="tli rv">
+        <div class="tldot" style="background:var(--cy);box-shadow:0 0 14px var(--cy);"></div>
+        <div class="tlp">INTERNSHIP</div>
+        <div class="tlr">Front-End Development Intern</div>
+        <div class="tlc">Cognifyz Technologies · Remote</div>
+        <ul class="tld">
+          <li>Developed front-end components using HTML, CSS and JavaScript</li>
+          <li>Gained real-world UI development and browser compatibility testing experience</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="sec" id="education">
+  <div class="sh rv"><span class="sn">05 //</span><h2 class="st">ORIGIN STORY</h2><div class="sl"></div></div>
+  <div class="edu-g">
+    <div class="edc rv"><div class="edn">B.E. Computer Science & Engineering</div><div class="eds">Vel Tech Multi Tech Dr. Rangarajan Dr. Sakunthala Engineering College, Avadi, Chennai</div><div class="edm"><span class="edb sc">CGPA: 7.80</span><span class="edb yr">2020 – 2024</span></div></div>
+    <div class="edc rv"><div class="edn">HSC — 12th Grade</div><div class="eds">Lourdu Matha Matric Higher Secondary School, Tiruvannamalai</div><div class="edm"><span class="edb sc">63%</span><span class="edb yr">2019 – 2020</span></div></div>
+    <div class="edc rv"><div class="edn">SSLC — 10th Grade</div><div class="eds">Lourdu Matha Matric Higher Secondary School, Tiruvannamalai</div><div class="edm"><span class="edb sc">88%</span><span class="edb yr">2017 – 2018</span></div></div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<div class="sdark" id="certifications">
+  <div class="inner">
+    <div class="sh rv"><span class="sn">06 //</span><h2 class="st">CERTS & TRAINING</h2><div class="sl"></div></div>
+    <div class="ci-wrap">
+      <div>
+        <div class="lbl rv" style="color:var(--pk);">// CERTIFICATIONS</div>
+        <div class="cert-l">
+          <div class="ci rv"><div class="cn">01</div><div class="ctx"><div class="ctitle">Automation & Manual Testing</div><div class="ciss">QSPIDERS</div></div></div>
+          <div class="ci rv"><div class="cn">02</div><div class="ctx"><div class="ctitle">JavaScript with HTML5, CSS3 — Zero to Expert</div><div class="ciss">UDEMY</div></div></div>
+          <div class="ci rv"><div class="cn">03</div><div class="ctx"><div class="ctitle">Certified in JavaScript with HTML5, CSS3</div><div class="ciss">LINKEDIN</div></div></div>
+          <div class="ci rv"><div class="cn">04</div><div class="ctx"><div class="ctitle">Introduction to Career Skills in Data Analytics</div><div class="ciss">LINKEDIN LEARNING</div></div></div>
+          <div class="ci rv"><div class="cn">05</div><div class="ctx"><div class="ctitle">Data Visualization — Empowering Business Insights</div><div class="ciss">TATA · FORAGE</div></div></div>
+          <div class="ci rv"><div class="cn">06</div><div class="ctx"><div class="ctitle">Cyber Security Course</div><div class="ciss">CISCO NETWORKING ACADEMY</div></div></div>
+          <div class="ci rv"><div class="cn">07</div><div class="ctx"><div class="ctitle">Microsoft AI Classroom Series</div><div class="ciss">MICROSOFT</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="lbl rv" style="color:var(--cy);">// INTERNSHIP EXPERIENCE</div>
+        <div class="intern-g">
+          <div class="ic rv"><div class="io">COGNIFYZ TECHNOLOGIES</div><div class="ir">Front-End Development Intern</div></div>
+          <div class="ic rv"><div class="io">TATA · FORAGE</div><div class="ir">Data Visualization Program</div></div>
+          <div class="ic rv"><div class="io">MICROSOFT</div><div class="ir">AI Classroom Series Participant</div></div>
+          <div class="ic rv"><div class="io">CISCO NETWORKING ACADEMY</div><div class="ir">Cyber Security Graduate</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<div class="sec" id="achievements">
+  <div class="sh rv"><span class="sn">07 //</span><h2 class="st">ACHIEVEMENTS</h2><div class="sl"></div></div>
+  <div class="ach-g">
+    <div class="ac ul rv"><div class="ab">UNLOCKED</div><span class="ai">🏆</span><div class="at">HTML Perfectionist</div><div class="ad">Attained perfect scores in HTML certification</div></div>
+    <div class="ac ul rv"><div class="ab">UNLOCKED</div><span class="ai">🤖</span><div class="at">Automation Graduate</div><div class="ad">Completed full Automation & Manual at QSpiders</div></div>
+    <div class="ac ul rv"><div class="ab">UNLOCKED</div><span class="ai">🛡️</span><div class="at">Cyber Guardian</div><div class="ad">Cisco Certified in Cyber Security fundamentals</div></div>
+    <div class="ac ul rv"><div class="ab">UNLOCKED</div><span class="ai">🧠</span><div class="at">AI Classroom</div><div class="ad">Completed Microsoft AI Classroom Series</div></div>
+    <div class="ac ul rv"><div class="ab">UNLOCKED</div><span class="ai">📊</span><div class="at">Data Visualizer</div><div class="ad">Tata Forage Data Visualization program complete</div></div>
+    <div class="ac ul rv"><div class="ab">UNLOCKED</div><span class="ai">🎓</span><div class="at">Engineer Rank</div><div class="ad">B.E. CSE — CGPA 7.80, Vel Tech, Avadi</div></div>
+    <div class="ac ul rv"><div class="ab">UNLOCKED</div><span class="ai">💼</span><div class="at">Pro QA</div><div class="ad">11 months full-time QA at eRoyal Tech Systems</div></div>
+    <div class="ac lk rv"><span class="ai">🔒</span><div class="at">???</div><div class="ad">Complete the next mission to unlock</div></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="sdark" id="contact" style="padding-bottom:0;">
+  <div class="inner" style="padding-bottom:84px;">
+    <div class="sh rv"><span class="sn">08 //</span><h2 class="st">SEND A MESSAGE</h2><div class="sl"></div></div>
+    <div class="cont-g">
+      <div class="cf rv">
+        <div class="fg"><label class="fl">// YOUR NAME</label><input class="fi" type="text" placeholder="Enter your name"/></div>
+        <div class="fg"><label class="fl">// YOUR EMAIL</label><input class="fi" type="email" placeholder="Enter your email"/></div>
+        <div class="fg"><label class="fl">// SUBJECT</label><input class="fi" type="text" placeholder="Job opportunity / Project / Hello"/></div>
+        <div class="fg"><label class="fl">// YOUR MESSAGE</label><textarea class="fta" placeholder="Type your message..."></textarea></div>
+        <button class="btn btn-pk" style="width:100%;justify-content:center;font-size:14px;padding:15px;">▶&nbsp; TRANSMIT MESSAGE</button>
+      </div>
+      <div class="rv">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:4px;color:#fff;margin-bottom:8px;">Initiate Contact</h3>
+        <p style="font-size:14px;color:var(--mt);line-height:1.7;margin-bottom:22px;">Available for QA Engineer roles, freelance automation, and testing projects. Response within 24 hours guaranteed.</p>
+        <a class="ctitem" href="mailto:nazeembasha444@gmail.com"><div class="cticon">📧</div><div><div class="ctlbl">EMAIL CHANNEL</div><div class="ctval">nazeembasha444@gmail.com</div></div></a>
+        <a class="ctitem" href="tel:+917867076804"><div class="cticon">📞</div><div><div class="ctlbl">PHONE LINE</div><div class="ctval">+91 78670 76804</div></div></a>
+        <a class="ctitem" href="https://www.linkedin.com/in/nazeembasha786/" target="_blank"><div class="cticon">💼</div><div><div class="ctlbl">LINKEDIN</div><div class="ctval">linkedin.com/in/nazeembasha786</div></div></a>
+        <a class="ctitem" href="#"><div class="cticon">📍</div><div><div class="ctlbl">LOCATION</div><div class="ctval">Chennai, Tamil Nadu, India</div></div></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 <span>NAZEEMBASHA S</span> — QA Engineer &nbsp;|&nbsp; All bugs hunted &nbsp;|&nbsp; <span>Built in Vice City · Chennai</span></p>
+</footer>
+
+<script>
+/* ═══ PARTICLE BACKGROUND ═══ */
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+function resize(){W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight;}
+resize(); window.addEventListener('resize', resize);
+class Particle{
+  constructor(){this.reset();}
+  reset(){
+    this.x = Math.random()*W; this.y = Math.random()*H;
+    this.size = Math.random()*1.5+0.3;
+    this.speedX = (Math.random()-0.5)*0.4; this.speedY = (Math.random()-0.5)*0.4;
+    this.life = 0; this.maxLife = Math.random()*200+100;
+    const r = Math.random();
+    this.color = r<0.33 ? 'rgba(255,45,107,' : r<0.66 ? 'rgba(0,245,255,' : 'rgba(255,215,0,';
+  }
+  update(){
+    this.x += this.speedX; this.y += this.speedY; this.life++;
+    if(this.life>this.maxLife||this.x<0||this.x>W||this.y<0||this.y>H) this.reset();
+  }
+  draw(){
+    const alpha = Math.sin(this.life/this.maxLife*Math.PI)*0.5;
+    ctx.fillStyle = this.color+alpha+')';
+    ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fill();
+  }
+}
+for(let i=0;i<90;i++) particles.push(new Particle());
+function animParticles(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{p.update();p.draw();});
+  // draw faint connecting lines
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<100){
+        ctx.strokeStyle='rgba(255,45,107,'+(0.05*(1-dist/100))+')';
+        ctx.lineWidth=0.3;
+        ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+/* ═══ MUSIC TOGGLE (Web Audio API — synthesized GTA-vibe beat) ═══ */
+let audioCtx=null, isPlaying=false, loopTimeout=null;
+const musicBtn=document.getElementById('music-btn');
+const bars=document.querySelectorAll('.music-bar');
+
+function createGTABeat(){
+  if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+  const bpm=90, beat=60/bpm;
+  const now=audioCtx.currentTime;
+  function note(freq,start,dur,vol=0.08,type='sawtooth'){
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain(), f=audioCtx.createBiquadFilter();
+    f.type='lowpass'; f.frequency.value=800;
+    o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(0,now+start);
+    g.gain.linearRampToValueAtTime(vol,now+start+0.01);
+    g.gain.exponentialRampToValueAtTime(0.001,now+start+dur);
+    o.connect(f); f.connect(g); g.connect(audioCtx.destination);
+    o.start(now+start); o.stop(now+start+dur+0.05);
+  }
+  function kick(start){
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(150,now+start);
+    o.frequency.exponentialRampToValueAtTime(40,now+start+0.1);
+    g.gain.setValueAtTime(0.3,now+start);
+    g.gain.exponentialRampToValueAtTime(0.001,now+start+0.3);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(now+start); o.stop(now+start+0.35);
+  }
+  function hihat(start){
+    const buf=audioCtx.createBuffer(1,audioCtx.sampleRate*0.05,audioCtx.sampleRate);
+    const d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1);
+    const src=audioCtx.createBufferSource(), g=audioCtx.createGain(), f=audioCtx.createBiquadFilter();
+    f.type='highpass'; f.frequency.value=6000;
+    g.gain.setValueAtTime(0.06,now+start);
+    g.gain.exponentialRampToValueAtTime(0.001,now+start+0.05);
+    src.buffer=buf; src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+    src.start(now+start);
+  }
+  const bars2=4, measures=2, total=bars2*beat*measures;
+  // Kick on beats 1 and 3
+  for(let m=0;m<measures;m++){
+    kick(m*bars2*beat+0);kick(m*bars2*beat+beat*2);
+    // Hihat on every half beat
+    for(let h=0;h<bars2*2;h++) hihat(m*bars2*beat+h*beat*0.5);
+    // Bass line
+    const bassNotes=[110,110,138,123,110,110,146,138];
+    bassNotes.forEach((f,i)=>note(f,m*bars2*beat+i*beat*0.5,beat*0.45,0.12,'sawtooth'));
+    // Melody
+    const mel=[440,0,494,0,523,0,494,440];
+    mel.forEach((f,i)=>{ if(f>0) note(f,m*bars2*beat+i*beat*0.5,beat*0.4,0.04,'triangle'); });
+  }
+  return total;
+}
+
+musicBtn.addEventListener('click',()=>{
+  if(!isPlaying){
+    isPlaying=true;
+    bars.forEach(b=>b.classList.remove('paused'));
+    function loop(){
+      const dur=createGTABeat();
+      loopTimeout=setTimeout(loop,(dur-0.05)*1000);
+    }
+    loop();
+  } else {
+    isPlaying=false;
+    bars.forEach(b=>b.classList.add('paused'));
+    clearTimeout(loopTimeout);
+    if(audioCtx){audioCtx.close();audioCtx=null;}
+  }
+});
+
+/* ═══ SCROLL PROGRESS BAR ═══ */
+const prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>{
+  const pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  prog.style.width=pct+'%';
+});
+
+/* ═══ BACK TO TOP ═══ */
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>btt.classList.toggle('show',window.scrollY>400));
+
+/* ═══ MOBILE MENU ═══ */
+function toggleMenu(){document.getElementById('mob').classList.toggle('open');}
+function closeMenu(){document.getElementById('mob').classList.remove('open');}
+
+/* ═══ REVEAL ON SCROLL ═══ */
+const rvObs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),i*60);rvObs.unobserve(e.target);}
+  });
+},{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+
+/* ═══ SKILL BAR ANIMATION ═══ */
+const skObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');skObs.unobserve(e.target);}});
+},{threshold:0.3});
+document.querySelectorAll('.skc').forEach(el=>skObs.observe(el));
+
+/* ═══ ACTIVE NAV LINK ═══ */
+const sections=document.querySelectorAll('[id]');
+const navAs=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-90)cur=s.id;});
+  navAs.forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+  // wanted stars fill as user scrolls
+  const pct=window.scrollY/(document.body.scrollHeight-window.innerHeight);
+  const n=Math.min(5,Math.ceil(pct*5));
+  document.querySelectorAll('.star').forEach((s,i)=>s.classList.toggle('active',i<n));
+});
+</script>
+</body>
+</html>
